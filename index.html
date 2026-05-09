@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makaroni Sedap - Cita Rasa Rumahan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b6b, #f7931e);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: #ffd700;
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,211,102,0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff6b6b" width="1200" height="600"/><circle fill="%23f7931e" opacity="0.3" cx="200" cy="150" r="100"/><circle fill="%23ffd700" opacity="0.2" cx="900" cy="300" r="150"/><path fill="%23ff4757" opacity="0.4" d="M100 400 Q300 350 500 450 Q700 500 900 420 Q1100 380 1200 450 L1200 600 L0 600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(37,211,102,0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #ff6b6b;
+            transform: translateY(-3px);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .section-title span {
+            color: #ff6b6b;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #f7931e, #ffd700);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .menu-icon {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .menu-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f7931e;
+            margin: 1rem 0;
+        }
+
+        .menu-desc {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-btn {
+            background: linear-gradient(45deg, #ff6b6b, #f7931e);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.4);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature i {
+            background: rgba(255,255,255,0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .contact-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            background: linear-gradient(45deg, #ff6b6b, #f7931e);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .final-cta {
+            background: linear-gradient(135deg, #ff6b6b, #f7931e);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+            z-index: 1000;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37,211,102,0.7);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-utensils"></i>
+                Makaroni Sedap
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <a href="https://wa.me/6281234567890?text=Halo%20Makaroni%20Sedap%2C%20saya%20mau%20pesan" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Pesan
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Makaroni Sedap</h1>
+            <p>Cita rasa rumahan yang menggugah selera. Nikmati berbagai pilihan makaroni lezat dengan bumbu spesial kami. Pesan sekarang via WhatsApp!</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20pesan%20makaroni" class="btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                </a>
+                <a href="#menu" class="btn-secondary">
+                    Lihat Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Pilihan <span>Menu</span> Kami</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Makaroni Pedas Level 1</h3>
+                    <div class="price">Rp 15.000</div>
+                    <p class="menu-desc">Makaroni dengan bumbu pedas ringan, gurih dan sedikit manis. Cocok untuk pemula pedas!</p>
+                    <button class="order-btn" onclick="orderMenu('Makaroni Pedas Level 1 - Rp 15.000')">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <i class="fas fa-pepper-hot"></i>
+                    </div>
+                    <h3>Makaroni Pedas Level 3</h3>
+                    <div class="price">Rp 18.000</div>
+                    <p class="menu-desc">Pedas mantap dengan bumbu rahasia kami. Buat lidah bergoyang!</p>
+                    <button class="order-btn" onclick="orderMenu('Makaroni Pedas Level 3 - Rp 18.000')">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3>Makaroni BBQ</h3>
+                    <div class="price">Rp 20.000</div>
+                    <p class="menu-desc">Rasa BBQ asli dengan smoky flavor. Juara untuk pecinta rasa gurih!</p>
+                    <button class="order-btn" onclick="orderMenu('Makaroni BBQ - Rp 20.000')">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <i class="fas fa-lemon"></i>
+                    </div>
+                    <h3>Makaroni Asam Manis</h3>
+                    <div class="price">Rp 17.000</div>
+                    <p class="menu-desc">Segar dengan perpaduan asam manis yang pas. Ringan di perut!</p>
+                    <button class="order-btn" onclick="orderMenu('Makaroni Asam Manis - Rp 17.000')">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Makaroni Cinta</h3>
+                    <div class="price">Rp 22.000</div>
+                    <p class="menu-desc">Menu spesial dengan topping keju melimpah dan bumbu premium!</p>
+                    <button class="order-btn" onclick="orderMenu('Makaroni Cinta - Rp 22.000')">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Combo Keluarga</h3>
+                    <div class="price">Rp 75.000</div>
+                    <p class="menu-desc">Paket 500gr campur semua rasa. Hemat untuk keluarga besar!</p>
+                    <button class="order-btn" onclick="orderMenu('Combo Keluarga 500gr - Rp 75.000')">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Kenapa Pilih <span style="color: #ffd700;">Makaroni Sedap?</span></h2>
+                    <p>Kami hadir untuk memanjakan lidah Anda dengan makaroni rumahan terbaik. Setiap butir makaroni kami olah dengan cinta dan bumbu rahasia turun temurun.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Free ongkir area tertentu</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <span>Siap saji dalam 30 menit</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-medal"></i>
+                            <span>Bahan premium berkualitas</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Tanpa pengawet buatan</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-utensils" style="font-size: 15rem; opacity: 0.1; color: #ffd700;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" style="color: #333;">Hubungi <span>Kami</span></h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp: 0812-3456-7890</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Buka: 09.00 - 21.00 WIB</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Jakarta Selatan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Siap Menggigit?</h2>
+            <p>Pesan sekarang dan rasakan kelezatannya!</p>
+            <a href="https://wa.me/6281234567890?text=Saya%20mau%20pesan%20makaroni%20dari%20website" class="btn-primary" style="font-size: 1.3rem; padding: 1.5rem 3rem;">
+                <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Makaroni%20Sedap" class="floating-whatsapp" target="_blank" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Order menu function
+        function orderMenu(menu) {
+            const message = `Halo Makaroni Sedap!%0A%0ASaya mau pesan:%0A${menu}%0A%0ATerima kasih! 😊`;
+            const whatsappUrl = `https://wa.me/6281234567890?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255,107,107,0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #ff6b6b, #f7931e)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
